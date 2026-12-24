@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madrasa Attendance Dashboard — Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f1e8;color:#17352b}
+header{background:#0b2e25;color:#f5edd8;padding:22px 28px}h1{margin:0;font-size:26px}header p{margin:6px 0 0;opacity:.85}
+.wrap{max-width:1000px;margin:auto;padding:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stat{background:#fff;border-top:4px solid #c9a44c;border-radius:14px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.stat b{font-size:32px;display:block;color:#0b2e25}
+section{background:#fff;border-radius:14px;padding:20px;margin-top:20px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #e5ddc8;text-align:left}
+.pill{padding:3px 10px;border-radius:99px;font-size:13px}.present{background:#dff2e3}.absent{background:#fbe0e0}.late{background:#fff0c9}
+button{background:#0b2e25;color:#f5edd8;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+footer{text-align:center;padding:20px;opacity:.75;font-size:13px}
+</style></head><body>
+<header><h1>Madrasa Dashboard</h1><p>Attendance · Fees · Reports — demo data only</p></header>
+<div class="wrap">
+<div class="grid">
+<div class="stat"><b id="present">—</b>Present today</div>
+<div class="stat"><b>128</b>Total students</div>
+<div class="stat"><b>92%</b>Fees collected</div>
+<div class="stat"><b>6</b>Classes today</div>
+</div>
+<section><h2>Today's Attendance</h2>
+<table><thead><tr><th>Student</th><th>Class</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="msg"></p></section>
+<section><h2>Reports</h2><p>Weekly attendance summary, fee balance list and class progress — exportable in the full system.</p>
+<button onclick="document.getElementById('msg').textContent='Demo: report export would start here.'">Export report (demo)</button></section>
+</div><footer>Digital Solutions for the Muslim Community · Demo only, no real student data</footer>
+<script>
+const students=[["Amina Rahman","Hifz A","Present"],["Yusuf Ali","Qaida B","Present"],["Maryam Khan","Hifz A","Late"],["Bilal Ahmed","Nazra C","Absent"],["Fatima Noor","Qaida B","Present"]];
+function render(){document.getElementById("rows").innerHTML=students.map((s,i)=>`<tr><td>${s[0]}</td><td>${s[1]}</td><td><span class="pill ${s[2].toLowerCase()}">${s[2]}</span></td><td><button onclick="toggle(${i})">Toggle</button></td></tr>`).join("");
+document.getElementById("present").textContent=students.filter(s=>s[2]!=="Absent").length+" / "+students.length;}
+function toggle(i){students[i][2]=students[i][2]==="Present"?"Absent":"Present";render();}
+render();
+</script></body></html>
